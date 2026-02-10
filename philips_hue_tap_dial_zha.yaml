@@ -1,0 +1,582 @@
+blueprint:
+  name: Philips Hue Tap Dial Switch
+  description: Allows you to choose options for press, hold, short release, long release as well as multiple press options for the Philips Hue Tap Dial Switch
+  domain: automation
+  author: Aron  
+  input:
+
+    # Main Inputs
+    tap_dial:
+      name: Tap Dial Switch
+      description: Hue Tap Dial Switch connected via ZHA (RDM002)
+      selector:
+        device:
+          filter:
+            - integration: zha
+              model: RDM002
+    dimming_mode:
+      name: Dimming Mode
+      description: Select "Advanced" to enable hold-to-dim logic.
+      default: "Standard"
+      selector:
+        select:
+          options:
+            - "Standard"
+            - "Advanced"
+
+    # Light entities for Dimming Logic
+    dimming_lights:
+      name: "Lights for Dimming Logic"
+      icon: mdi:globe-light
+      input:
+        light_button_1:
+          name: Light for Button 1
+          default: ""
+          selector:
+            entity:
+              domain: light
+        light_button_2:
+          name: Light for Button 2
+          default: ""
+          selector:
+            entity:
+              domain: light
+        light_button_3:
+          name: Light for Button 3
+          default: ""
+          selector:
+            entity:
+              domain: light
+        light_button_4:
+          name: Light for Button 4
+          default: ""
+          selector:
+            entity:
+              domain: light
+
+    # Helper entities for both modes
+    helpers:
+      name: "Helpers required for both modes"
+      icon: mdi:form-textbox
+      input:
+        helper_selected_light:
+          name: "Helper: Selected Light (Advanced and Standard Dimming Mode)"
+          description: Input Text entity that stores the light to be dimmed. (e.g. input_text.selected_light). 
+          default: ""
+          selector:
+            entity:
+              domain: input_text
+
+    # Helper entities for Advanced Mode
+    advanced_helpers:
+      name: "Helpers only for Advanced Dimming Logic"
+      icon: mdi:toggle-switch
+      collapsed: true
+      input:
+        helper_dimming_active:
+          name: "Helper: Dimming Active"
+          description: Input Boolean entity (e.g. input_boolean.dimming_active)
+          default: ""
+          selector:
+            entity:
+              domain: input_boolean
+        
+        helper_dimming_happened:
+          name: "Helper: Dimming Happened"
+          description: Input Boolean entity that prevents release actions after dimming. (e.g. input_boolean.dimming_happened)
+          default: ""
+          selector:
+            entity:
+              domain: input_boolean
+
+    # Button 1
+    button_1:
+      name: "Button 1"
+      icon: mdi:circle-slice-2
+      input:
+        button_1_press:
+          name: "Button 1: PRESS"
+          description: Button 1 pressed initially
+          default: []
+          selector:
+            action: {}
+        button_1_hold:
+          name: "Button 1: HOLD"
+          description: Button 1 hold (only active in Standard Mode, in Advanced Mode this is used to select the light for dimming)
+          default: []
+          selector:
+            action: {}
+        button_1_short_release:
+          name: "Button 1: SHORT RELEASE"
+          description: Button 1 released after short press
+          default: []
+          selector:
+            action: {}
+        button_1_long_release:
+          name: "Button 1: LONG RELEASE"
+          description: Button 1 released after long press
+          default: []
+          selector:
+            action: {}
+        button_1_double_press:
+          name: "Button 1: DOUBLE PRESS"
+          description: Button 1 double pressed
+          default: []
+          selector:
+            action: {}
+        button_1_triple_press:
+          name: "Button 1: TRIPLE PRESS"
+          description: Button 1 triple pressed
+          default: []
+          selector:
+            action: {}
+        button_1_quadruple_press:
+          name: "Button 1: QUADRUPLE PRESS"
+          description: Button 1 quadruple pressed
+          default: []
+          selector:
+            action: {}
+        button_1_quintuple_press:
+          name: "Button 1: QUINTUPLE PRESS"
+          description: Button 1 quintuple pressed
+          default: []
+          selector:
+            action: {}
+
+    # Button 2
+    button_2:
+      name: "Button 2"
+      icon: mdi:circle-slice-2
+      input:
+        button_2_press:
+          name: "Button 2: PRESS"
+          description: Button 2 pressed initially
+          default: []
+          selector:
+            action: {}
+        button_2_hold:
+          name: "Button 2: HOLD"
+          description: Button 2 hold (only active in Standard Mode, in Advanced Mode this is used to select the light for dimming)
+          default: []
+          selector:
+            action: {}
+        button_2_short_release:
+          name: "Button 2: SHORT RELEASE"
+          description: Button 2 released after short press
+          default: []
+          selector:
+            action: {}
+        button_2_long_release:
+          name: "Button 2: LONG RELEASE"
+          description: Button 2 released after long press
+          default: []
+          selector:
+            action: {}
+        button_2_double_press:
+          name: "Button 2: DOUBLE PRESS"
+          description: Button 2 double pressed
+          default: []
+          selector:
+            action: {}
+        button_2_triple_press:
+          name: "Button 2: TRIPLE PRESS"
+          description: Button 2 triple pressed
+          default: []
+          selector:
+            action: {}
+        button_2_quadruple_press:
+          name: "Button 2: QUADRUPLE PRESS"
+          description: Button 2 quadruple pressed
+          default: []
+          selector:
+            action: {}
+        button_2_quintuple_press:
+          name: "Button 2: QUINTUPLE PRESS"
+          description: Button 2 quintuple pressed
+          default: []
+          selector:
+            action: {}
+
+    # Button 3
+    button_3:
+      name: "Button 3"
+      icon: mdi:circle-slice-2
+      input:
+        button_3_press:
+          name: "Button 3: PRESS"
+          description: Button 3 pressed initially
+          default: []
+          selector:
+            action: {}
+        button_3_hold:
+          name: "Button 3: HOLD"
+          description: Button 3 hold (only active in Standard Mode, in Advanced Mode this is used to select the light for dimming)
+          default: []
+          selector:
+            action: {}
+        button_3_short_release:
+          name: "Button 3: SHORT RELEASE"
+          description: Button 3 released after short press
+          default: []
+          selector:
+            action: {}
+        button_3_long_release:
+          name: "Button 3: LONG RELEASE"
+          description: Button 3 released after long press
+          default: []
+          selector:
+            action: {}
+        button_3_double_press:
+          name: "Button 3: DOUBLE PRESS"
+          description: Button 3 double pressed
+          default: []
+          selector:
+            action: {}
+        button_3_triple_press:
+          name: "Button 3: TRIPLE PRESS"
+          description: Button 3 triple pressed
+          default: []
+          selector:
+            action: {}
+        button_3_quadruple_press:
+          name: "Button 3: QUADRUPLE PRESS"
+          description: Button 3 quadruple pressed
+          default: []
+          selector:
+            action: {}
+        button_3_quintuple_press:
+          name: "Button 3: QUINTUPLE PRESS"
+          description: Button 3 quintuple pressed
+          default: []
+          selector:
+            action: {}
+
+    # Button 4
+    button_4:
+      name: "Button 4"
+      icon: mdi:circle-slice-2
+      input:
+        button_4_press:
+          name: "Button 4: PRESS"
+          description: Button 4 pressed initially
+          default: []
+          selector:
+            action: {}
+        button_4_hold:
+          name: "Button 4: HOLD"
+          description: Button 4 hold (only active in Standard Mode, in Advanced Mode this is used to select the light for dimming)
+          default: []
+          selector:
+            action: {}
+        button_4_short_release:
+          name: "Button 4: SHORT RELEASE"
+          description: Button 4 released after short press
+          default: []
+          selector:
+            action: {}
+        button_4_long_release:
+          name: "Button 4: LONG RELEASE"
+          description: Button 4 released after long press
+          default: []
+          selector:
+            action: {}
+        button_4_double_press:
+          name: "Button 4: DOUBLE PRESS"
+          description: Button 4 double pressed
+          default: []
+          selector:
+            action: {}
+        button_4_triple_press:
+          name: "Button 4: TRIPLE PRESS"
+          description: Button 4 triple pressed
+          default: []
+          selector:
+            action: {}
+        button_4_quadruple_press:
+          name: "Button 4: QUADRUPLE PRESS"
+          description: Button 4 quadruple pressed
+          default: []
+          selector:
+            action: {}
+        button_4_quintuple_press:
+          name: "Button 4: QUINTUPLE PRESS"
+          description: Button 4 quintuple pressed
+          default: []
+          selector:
+            action: {}
+
+triggers:
+  - event_type: zha_event
+    event_data:
+      device_id: !input tap_dial
+    trigger: event
+conditions: []
+actions:
+  - variables:
+      mode: !input dimming_mode
+      h_active: !input helper_dimming_active
+      h_text: !input helper_selected_light
+      h_happened: !input helper_dimming_happened
+      flag_state: "{{ states(h_happened) }}"
+      l_1: !input light_button_1
+      l_2: !input light_button_2
+      l_3: !input light_button_3
+      l_4: !input light_button_4
+      cmd: "{{ trigger.event.data.command }}"
+
+  - sequence:
+
+    # ==========================================
+    # 0. CLEANUP OF DIMMING FLAG
+    # ==========================================
+      - if:
+          - condition: template
+            value_template: "{{ 'release' in cmd and mode == 'Advanced' and is_state(h_happened, 'on') }}"
+        then:
+          - service: input_boolean.turn_off
+            target:
+              entity_id: "{{ h_happened }}"
+
+    # ==========================================
+    # 1. STANDARD MODE DIMMING LOGIC
+    # ==========================================
+      - if:
+          - condition: template
+            value_template: "{{ mode == 'Standard' }}"
+        then:
+          - sequence:
+              - choose:
+                  # PRESS: Select Light (for future rotation)
+                  - conditions:
+                      - condition: template
+                        value_template: "{{ cmd in ['button_1_press', 'button_2_press', 'button_3_press', 'button_4_press'] }}"
+                    sequence:
+                      - service: input_text.set_value
+                        target:
+                          entity_id: !input helper_selected_light
+                        data:
+                          value: >
+                            {% if cmd == 'button_1_press' %} {{ l_1 }}
+                            {% elif cmd == 'button_2_press' %} {{ l_2 }}
+                            {% elif cmd == 'button_3_press' %} {{ l_3 }}
+                            {% elif cmd == 'button_4_press' %} {{ l_4 }}
+                            {% endif %}
+
+                  # ROTATE: Always dim selected light
+                  - conditions:
+                      - condition: template
+                        value_template: "{{ cmd == 'step_with_on_off' }}"
+                    sequence:
+                      - service: light.turn_on
+                        target:
+                          entity_id: "{{ states(h_text) }}"
+                        data:
+                          transition: 0.2
+                          brightness_step_pct: >
+                            {% set steps = trigger.event.data.params.step_size | int %}
+                            {% if trigger.event.data.params.step_mode == 0 %}
+                              {{ steps }}
+                            {% else %}
+                              {{ -steps }}
+                            {% endif %}
+    
+    # ==========================================
+    # 2. ADVANCED MODE DIMMING LOGIC
+    # ==========================================
+        else:
+          - sequence:
+              - choose:
+                  # 1. HOLD: Licht auswählen & Modus aktivieren
+                  # Prüft, ob der Befehl einer der hold-Befehle ist
+                  - conditions:
+                      - condition: template
+                        value_template: "{{ cmd in ['button_1_hold', 'button_2_hold', 'button_3_hold', 'button_4_hold'] }}"
+                    sequence:
+                      - service: input_text.set_value
+                        target:
+                          entity_id: !input helper_selected_light
+                        data:
+                          value: >
+                            {% if cmd == 'button_1_hold' %} {{ l_1 }}
+                            {% elif cmd == 'button_2_hold' %} {{ l_2 }}
+                            {% elif cmd == 'button_3_hold' %} {{ l_3 }}
+                            {% elif cmd == 'button_4_hold' %} {{ l_4 }}
+                            {% endif %}
+                      - service: input_boolean.turn_on
+                        target:
+                          entity_id: "{{ h_active }}"
+
+                  # 2. ROTATE: Dimmen (nur wenn Active True ist)
+                  - conditions: 
+                      - condition: template
+                        value_template: "{{ cmd == 'step_with_on_off' and is_state(h_active, 'on') }}"
+                    sequence:
+                      - service: light.turn_on
+                        target:
+                          entity_id: "{{ states(h_text) }}"
+                        data:
+                          transition: 0.2
+                          brightness_step_pct: >
+                            {% set steps = trigger.event.data.params.step_size | int %}
+                            {# Skalierung: ZHA step_size ist oft klein, evtl. Faktor anpassen #}
+                            {% if trigger.event.data.params.step_mode == 0 %}
+                              {{ steps }}
+                            {% else %}
+                              {{ -steps }}
+                            {% endif %}
+                      - service: input_boolean.turn_on
+                        target:
+                          entity_id: "{{ h_happened }}"
+                  # 3. RELEASE: Modus deaktivieren
+                  # Hier fangen wir alles ab, was nach Release aussieht
+                  - conditions:
+                      - condition: template
+                        value_template: "{{ 'release' in cmd }}" 
+                    sequence:
+                      - service: input_boolean.turn_off
+                        target:
+                          entity_id: "{{ h_active }}"
+
+    # ==========================================
+    # 3. USER DEFINED ACTIONS
+    # ==========================================
+      - alias: Choose an option based on the trigger
+        choose:
+          # Button 1
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_1_press' }}"
+                alias: "Button 1 pressed initially"
+            sequence: !input button_1_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_1_hold' and mode == 'Standard' }}"
+            sequence: !input button_1_hold
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_1_short_release' }}"
+            sequence: !input button_1_short_release
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_1_long_release' and flag_state == 'off' }}"
+            sequence: !input button_1_long_release
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_1_double_press' }}"
+            sequence: !input button_1_double_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_1_triple_press' }}"
+            sequence: !input button_1_triple_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_1_quadruple_press' }}"
+            sequence: !input button_1_quadruple_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_1_quintuple_press' }}"
+            sequence: !input button_1_quintuple_press
+
+          # Button 2
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_2_press' }}"
+            sequence: !input button_2_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_2_hold' and mode == 'Standard' }}"
+            sequence: !input button_2_hold
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_2_short_release' }}"
+            sequence: !input button_2_short_release
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_2_long_release' and flag_state == 'off' }}"
+            sequence: !input button_2_long_release
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_2_double_press' }}"
+            sequence: !input button_2_double_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_2_triple_press' }}"
+            sequence: !input button_2_triple_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_2_quadruple_press' }}"
+            sequence: !input button_2_quadruple_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_2_quintuple_press' }}"
+            sequence: !input button_2_quintuple_press
+
+          # Button 3
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_3_press' }}"
+            sequence: !input button_3_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_3_hold' and mode == 'Standard' }}"
+            sequence: !input button_3_hold
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_3_short_release' }}"
+            sequence: !input button_3_short_release
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_3_long_release' and flag_state == 'off' }}"
+            sequence: !input button_3_long_release
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_3_double_press' }}"
+            sequence: !input button_3_double_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_3_triple_press' }}"
+            sequence: !input button_3_triple_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_3_quadruple_press' }}"
+            sequence: !input button_3_quadruple_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_3_quintuple_press' }}"
+            sequence: !input button_3_quintuple_press
+
+          # Button 4
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_4_press' }}"
+            sequence: !input button_4_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_4_hold' and mode == 'Standard' }}"
+            sequence: !input button_4_hold
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_4_short_release' }}"
+            sequence: !input button_4_short_release
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_4_long_release' and flag_state == 'off' }}"
+            sequence: !input button_4_long_release
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_4_double_press' }}"
+            sequence: !input button_4_double_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_4_triple_press' }}"
+            sequence: !input button_4_triple_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_4_quadruple_press' }}"
+            sequence: !input button_4_quadruple_press
+          - conditions:
+              - condition: template
+                value_template: "{{ cmd == 'button_4_quintuple_press' }}"
+            sequence: !input button_4_quintuple_press
+
+mode: restart
